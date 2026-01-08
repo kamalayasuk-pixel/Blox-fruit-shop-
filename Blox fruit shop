@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blox Fruit Shop – Cheap Fruits (India)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1220;
+  color: white;
+  text-align: center;
+}
+
+header {
+  background: #111827;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+  color: #22c55e;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: #1f2933;
+  max-width: 350px;
+  margin: 15px auto;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+}
+
+.price {
+  color: #22c55e;
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+button {
+  background: #22c55e;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover {
+  background: #16a34a;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  font-size: 0.9rem;
+  margin-top: 30px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍍 Blox Fruit Shop</h1>
+  <p>India Only • Cheap Fruits • UPI Payment</p>
+</header>
+
+<!-- SHOP PAGE -->
+<div class="container" id="shopPage">
+
+  <input type="text" id="username" placeholder="Enter your Roblox Username" required>
+
+  <div class="card">
+    <h3>🔥 Dragon Fruit</h3>
+    <div class="price">₹199</div>
+    <button onclick="pay(199,'Dragon Fruit')">Pay via UPI</button>
+  </div>
+
+  <div class="card">
+    <h3>⚡ Dough Fruit</h3>
+    <div class="price">₹149</div>
+    <button onclick="pay(149,'Dough Fruit')">Pay via UPI</button>
+  </div>
+
+  <div class="card">
+    <h3>💎 Leopard Fruit</h3>
+    <div class="price">₹299</div>
+    <button onclick="pay(299,'Leopard Fruit')">Pay via UPI</button>
+  </div>
+
+  <button onclick="confirmPaid()">I Have Paid</button>
+
+</div>
+
+<!-- CONFIRMATION PAGE -->
+<div class="container hidden" id="confirmPage">
+  <h2>✅ Order Confirmation</h2>
+  <p>Thank you for your purchase!</p>
+  <p><strong>Next Step:</strong></p>
+  <p>Join our Discord server and send:</p>
+  <ul style="list-style:none;padding:0;">
+    <li>✔ Roblox Username</li>
+    <li>✔ Payment Screenshot</li>
+  </ul>
+
+  <button onclick="joinDiscord()">Join Discord Server</button>
+</div>
+
+<footer>
+  Supported: Google Pay • FamPay • PhonePe • Paytm
+</footer>
+
+<script>
+function pay(amount, item) {
+  const username = document.getElementById("username").value.trim();
+
+  if (username === "") {
+    alert("Please enter your Roblox username before payment.");
+    return;
+  }
+
+  const upiId = "YOUR_UPI_ID@bank";
+  const name = "Blox Fruit Shop";
+  const note = `${item} | Roblox: ${username}`;
+
+  const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+  window.location.href = upiLink;
+}
+
+function confirmPaid() {
+  document.getElementById("shopPage").classList.add("hidden");
+  document.getElementById("confirmPage").classList.remove("hidden");
+}
+
+function joinDiscord() {
+  window.open("https://discord.gg/YOURSERVER", "_blank");
+}
+</script>
+
+</body>
+</html>
